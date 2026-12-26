@@ -1819,3 +1819,608 @@ html {
 .contact-email a:hover {
   color: #a995ff;
 }
+
+/* DEVELOPER ABOUT SECTION */
+
+.about-main h3,
+.about-subheading h3,
+.about-mindset h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.about-main h3 span,
+.about-subheading h3 span,
+.about-mindset h3 span {
+  color: var(--accent, #8b7cff);
+}
+
+.about-quick-info {
+  display: grid;
+  gap: 15px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.about-quick-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.about-quick-info div span {
+  font-size: 0.72rem;
+  opacity: 0.55;
+  letter-spacing: 1px;
+}
+
+.about-quick-info strong {
+  font-size: 0.92rem;
+}
+
+.about-detail-section {
+  margin-top: 85px;
+}
+
+.about-subheading {
+  margin-bottom: 28px;
+}
+
+.about-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-skill-card {
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.025);
+}
+
+.about-skill-card > svg {
+  color: var(--accent, #8b7cff);
+  margin-bottom: 18px;
+}
+
+.about-skill-card h4 {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.about-skill-card p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.about-skill-card .skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* DEVELOPMENT WORKFLOW */
+
+.about-workflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.about-workflow-item {
+  position: relative;
+  padding: 23px;
+  min-height: 155px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 15px;
+  background: rgba(255,255,255,0.025);
+  transition: border-color 0.3s ease,
+              transform 0.3s ease;
+}
+
+.about-workflow-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent, #8b7cff);
+}
+
+.about-workflow-number {
+  font-size: 0.75rem;
+  color: var(--accent, #8b7cff);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.about-workflow-item h4 {
+  margin: 14px 0 8px;
+  font-size: 1.05rem;
+}
+
+.about-workflow-item p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  opacity: 0.65;
+}
+
+/* DEVELOPER MINDSET */
+
+.about-mindset {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 75px;
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.025);
+}
+
+.about-mindset-icon {
+  display: grid;
+  place-items: center;
+  min-width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  color: var(--accent, #8b7cff);
+  background: rgba(139,124,255,0.1);
+}
+
+.about-mindset-content {
+  flex: 1;
+}
+
+.about-mindset h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+}
+
+.about-mindset-content p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  opacity: 0.7;
+  max-width: 700px;
+}
+
+.about-mindset-rocket {
+  color: var(--accent, #8b7cff);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+@media (max-width: 850px) {
+  .about-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .about-skills-grid,
+  .about-workflow {
+    grid-template-columns: 1fr;
+  }
+
+  .about-mindset {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .about-mindset-rocket {
+    display: none;
+  }
+}
+
+/* =================================
+   LIGHT / DARK THEME SUPPORT
+================================= */
+
+/* Smooth theme transitions */
+body,
+.navbar,
+.developer-card,
+.floating-label,
+.workflow-card,
+.stat-box,
+.skill-card,
+.project-card,
+.project-modal,
+.contact-panel,
+.about-skill-card,
+.about-workflow-item,
+.about-mindset,
+.chat-window,
+.chat-header,
+.chat-messages,
+.chat-input-area,
+.theme-toggle {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Shared theme colors */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* LIGHT MODE */
+.light body {
+  background-color: var(--background);
+  color: var(--foreground);
+
+  background-image:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(105, 84, 220, 0.09),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 15% 65%,
+      rgba(28, 120, 190, 0.06),
+      transparent 40%
+    ),
+    linear-gradient(
+      rgba(20, 25, 45, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(20, 25, 45, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    auto,
+    auto,
+    45px 45px,
+    45px 45px;
+}
+
+/* Text */
+.light h1,
+.light h2,
+.light h3,
+.light h4 {
+  color: var(--foreground);
+}
+
+.light p,
+.light .hero-description,
+.light .about-main p,
+.light .section-heading p,
+.light .contact-panel p {
+  color: var(--muted);
+}
+
+/* Navigation */
+.light .nav-links a {
+  color: var(--muted);
+}
+
+.light .nav-links a:hover,
+.light .nav-links a.active {
+  color: var(--accent);
+}
+
+.light .nav-links a.active::after {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(105, 84, 220, 0.25);
+}
+
+/* Cards and surfaces */
+.light .navbar,
+.light .developer-card,
+.light .floating-label,
+.light .stat-box,
+.light .skill-card,
+.light .project-card,
+.light .project-modal,
+.light .contact-panel,
+.light .about-skill-card,
+.light .about-workflow-item,
+.light .about-mindset,
+.light .chat-window {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+/* Developer workflow cards */
+.light .workflow-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(105, 84, 220, 0.2);
+  box-shadow: 0 8px 30px rgba(30, 35, 60, 0.08);
+}
+
+.light .workflow-card:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+}
+
+.light .workflow-content strong {
+  color: #171925;
+}
+
+.light .workflow-content small {
+  color: #697184;
+}
+
+/* About section */
+.light .about-quick-info {
+  border-color: var(--border);
+}
+
+.light .about-skill-card,
+.light .about-workflow-item,
+.light .about-mindset {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--border);
+}
+
+/* Project details */
+.light .project-feature {
+  color: var(--muted);
+}
+
+.light .project-modal h4 {
+  color: var(--accent);
+}
+
+/* Contact */
+.light .contact-email {
+  color: var(--muted);
+}
+
+.light .contact-email a {
+  color: var(--foreground);
+}
+
+/* Chatbot */
+.light .chat-header,
+.light .chat-messages {
+  background-color: var(--surface);
+}
+
+.light .message-content,
+.light .message-avatar,
+.light .chat-suggestions button,
+.light .chat-input-area input {
+  background: var(--background);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.light .chat-input-area input::placeholder {
+  color: var(--muted);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  transition:
+    transform 0.25s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+}
+
+/* Form fields */
+.light input,
+.light textarea {
+  color: var(--foreground);
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: var(--muted);
+}
+
+/* =========================================
+   LIGHT MODE OVERRIDES
+========================================= */
+
+html.light body {
+  background-color: var(--background);
+  color: var(--foreground);
+
+  background-image:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(105, 84, 220, 0.10),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 15% 65%,
+      rgba(60, 130, 210, 0.07),
+      transparent 40%
+    ),
+    linear-gradient(
+      rgba(20, 25, 45, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(20, 25, 45, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    auto,
+    auto,
+    45px 45px,
+    45px 45px;
+}
+
+/* Main typography */
+html.light body,
+html.light .skill-card,
+html.light .project-card {
+  color: var(--foreground);
+}
+
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light .workflow-content strong {
+  color: var(--foreground);
+}
+
+html.light p,
+html.light .hero-description,
+html.light .section-heading p,
+html.light .about-main p,
+html.light .contact-panel p,
+html.light .skill-card p,
+html.light .project-card p,
+html.light .workflow-content small {
+  color: var(--muted);
+}
+
+/* Navigation */
+html.light .nav-links a {
+  color: var(--muted);
+}
+
+html.light .nav-links a:hover,
+html.light .nav-links a.active {
+  color: var(--accent);
+}
+
+html.light .nav-links a.active::after {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(105, 84, 220, 0.35);
+}
+
+/* Main cards */
+html.light .navbar,
+html.light .developer-card,
+html.light .floating-label,
+html.light .stat-box,
+html.light .skill-card,
+html.light .project-card,
+html.light .project-modal,
+html.light .contact-panel,
+html.light .about-skill-card,
+html.light .about-workflow-item,
+html.light .about-mindset,
+html.light .chat-window {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+/* Workflow cards */
+html.light .workflow-card {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(105, 84, 220, 0.20);
+  box-shadow: 0 8px 30px rgba(30, 35, 70, 0.10);
+}
+
+html.light .workflow-card:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+}
+
+html.light .workflow-content strong {
+  color: #171925;
+}
+
+html.light .workflow-content small {
+  color: #697184;
+}
+
+/* About section */
+html.light .about-quick-info {
+  border-color: var(--border);
+}
+
+html.light .about-skill-card,
+html.light .about-workflow-item,
+html.light .about-mindset {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--border);
+}
+
+/* Project modal */
+html.light .project-feature {
+  color: var(--muted);
+}
+
+html.light .project-modal h4 {
+  color: var(--accent);
+}
+
+/* Contact */
+html.light .contact-email {
+  color: var(--muted);
+}
+
+html.light .contact-email a {
+  color: var(--foreground);
+}
+
+/* Chatbot */
+html.light .chat-header,
+html.light .chat-messages {
+  background-color: var(--surface);
+}
+
+html.light .message-content,
+html.light .message-avatar,
+html.light .chat-suggestions button,
+html.light .chat-input-area input {
+  background: var(--background);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+html.light .chat-input-area input::placeholder {
+  color: var(--muted);
+}
+
+/* Input fields */
+html.light input,
+html.light textarea {
+  color: var(--foreground);
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: var(--muted);
+}
+
+/* Theme transition */
+body,
+.navbar,
+.developer-card,
+.floating-label,
+.workflow-card,
+.stat-box,
+.skill-card,
+.project-card,
+.project-modal,
+.contact-panel,
+.about-skill-card,
+.about-workflow-item,
+.about-mindset,
+.chat-window,
+.theme-toggle {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+}
+

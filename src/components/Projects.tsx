@@ -11,6 +11,7 @@ import {
   Users,
   Bot,
   CheckCircle2,
+  Coffee,
 } from "lucide-react";
 
 const projects = [
@@ -93,6 +94,34 @@ const projects = [
     symbol: "TR",
     color: "orange",
     status: "Robotics Concept",
+  },
+  {
+    number: "05",
+    name: "Cafe Management POS",
+    category: "WEB APPLICATION & IOT",
+    description:
+      "A cafe management and QR-based ordering concept connecting table access with cashier operations.",
+    details:
+      "This project explores a cafe ordering system where each table has a unique QR code for accessing its ordering page. A laptop hosts the PHP and MySQL system through XAMPP, while an ESP8266/NodeMCU serves as a Wi-Fi connectivity bridge between the cashier system and customers.",
+    technologies: [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "XAMPP",
+      "ESP8266",
+      "NodeMCU",
+    ],
+    features: [
+      "Unique QR code for each cafe table",
+      "Table-based customer ordering concept",
+      "Centralized laptop-hosted server",
+      "ESP8266/NodeMCU Wi-Fi connectivity bridge",
+      "Connection between customer access and cashier operations",
+    ],
+    icon: Coffee,
+    symbol: "POS",
+    color: "orange",
+    status: "In Development",
   },
 ];
 
