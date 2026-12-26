@@ -1,19 +1,9 @@
+
 import OpenAI from "openai";
 import { NextResponse } from "next/server";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export async function POST(request: Request) {
   try {
-    if (!process.env.OPENAI_API_KEY) {
-      return NextResponse.json(
-        { error: "AI service is not configured." },
-        { status: 500 }
-      );
-    }
-
     const body = await request.json();
     const message = body.message;
 
@@ -30,6 +20,19 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
+    // No API key: provide a placeholder response.
+    if (!process.env.OPENAI_API_KEY) {
+      return NextResponse.json({
+        reply:
+          "Thanks for visiting Alvar's portfolio! I'm currently operating in demo mode. You can explore his projects, skills, and web development interests throughout this website."
+      });
+    }
+
+    // Initialize OpenAI only when an API key exists.
+    const openai = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
 
     const response = await openai.responses.create({
       model: "gpt-6.2-astra",
@@ -49,13 +52,12 @@ export async function POST(request: Request) {
         - HR Management System: PHP and MySQL-based system.
         - Teacher Assistant Robot: A Raspberry Pi robotics concept.
 
-        Skills and technologies include HTML, CSS, JavaScript,
-        React, Next.js, Tailwind CSS, PHP, MySQL, Node.js,
-        ESP8266, Raspberry Pi, and Arduino.
+        Skills include HTML, CSS, JavaScript, React, Next.js,
+        Tailwind CSS, PHP, MySQL, Node.js, ESP8266,
+        Raspberry Pi, and Arduino.
 
         Be friendly, concise, and professional.
-        Do not invent experience, awards, or project achievements.
-        If you do not know something about Alvar, say so honestly.
+        Do not invent experience or achievements.
       `,
       input: message.trim(),
     });
@@ -63,6 +65,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       reply: response.output_text,
     });
+
   } catch (error) {
     console.error("Chat API error:", error);
 
